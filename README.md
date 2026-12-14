@@ -20,6 +20,12 @@
 |---|---|---|
 | **[The Cartelization of Artificial Intelligence](the-cartelization-of-artificial-intelligence.md)** | Investigative analysis of deliberate hardware price inflation, circular financing ("round-tripping"), and the economics of artificial scarcity in the AI industry — CapEx 427 → ~562 $B, 95 % idle GPU capacity, the Sequoia "$600 billion question", DOJ scrutiny. | ~30 min |
 
+### 🧪 Benchmarks / AI Infrastructure
+
+| Report | What it covers | Read |
+|---|---|---|
+| **[Swift-Qwen4 NVFP4 — Local A/B Test](swift-qwen4-nvfp4-local-ab-test.md)** | Three-way local A/B (EXL3-6.08 vs stock NVFP4 vs Swift NVFP4) on contamination-controlled LiveCodeBench v6: the pack's speed claims reproduce (2.5–4.5× wall-clock, −62 % thinking tokens) but its "+7 pp agentic" quality edge is inverted (−5.9 pp vs the stock pack it should upgrade, McNemar p = 0.039 vs EXL3). Verdict, methodology, caveats, and two PowerShell switcher traps. | ~15 min |
+
 ---
 
 ## How to read these reports
