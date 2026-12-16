@@ -24,7 +24,7 @@
 
 | Report | What it covers | Read |
 |---|---|---|
-| **[Swift-Qwen4 NVFP4 — Local A/B Test](swift-qwen4-nvfp4-local-ab-test.md)** | Three-way local A/B (EXL3-6.08 vs stock NVFP4 vs Swift NVFP4) on contamination-controlled LiveCodeBench v6: the pack's speed claims reproduce (2.5–4.5× wall-clock, −62 % thinking tokens) but its "+7 pp agentic" quality edge is inverted (−5.9 pp vs the stock pack it should upgrade, McNemar p = 0.039 vs EXL3). Verdict, methodology, caveats, and two PowerShell switcher traps. | ~15 min |
+| **[Swift-Qwen4 NVFP4 — Local A/B Test](swift-qwen4-nvfp4-local-ab-test.md)** | Three-way local A/B (EXL3-6.08 vs stock NVFP4 vs Swift NVFP4) on contamination-controlled LiveCodeBench v6: the pack's speed claims reproduce (2.5–4.5× wall-clock, −62 % thinking tokens) but its "+7 pp agentic" quality edge is inverted (−5.9 pp vs the stock pack it should upgrade, McNemar p = 0.039 vs EXL3). Verdict, methodology, caveats, and two PowerShell switcher traps. Follow-up (2026-12-16): v0.8.0 retest — Swift@max ties the stock tier at ~30 % less wall time; a–d consolidated onto Swift. | ~15 min |
 
 ---
 

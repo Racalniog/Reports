@@ -181,4 +181,35 @@ because they will bite any PowerShell-based server switcher):
 - Basalt engine profiles `q`/`a`/`s` and measured system metrics (`vram-*.txt`, `ram-*.txt`, `metrics-*.json`).
 - All benchmark numbers in §3 are **our own measurements** on the box described in §2, 2026-12-14.
 
-*Report generated 2026-12-14. No credentials, keys, or personal paths appear in this document.*
+---
+
+## Follow-up (2026-12-16): v0.8.0 retest and consolidation
+
+Two things changed since the 12-14 run: the engine (Basalt v0.7.x → **v0.8.0**) and the
+effort-tier question left open in §5. v0.8.0's `/v1/models` reports explicit
+`reasoning.supported_efforts: [max, high, low, none]` with `default_effort: high` — which
+resolves the 12-14 ambiguity: the "thinking ON" runs were template default = **high**, and
+there is no "xhigh" tier in Basalt (that was llama.cpp naming; xhigh-equivalent = **max**).
+
+Swift was retested on v0.8.0, same harness, same 68 problems:
+
+| arm | score | wall | tok/s |
+|---|---|---|---|
+| Swift @ `high` (default) | 57/68 = 83.8 % | 534 s | 266 |
+| Swift @ `max` (xhigh-equiv) | **58/68 = 85.3 %** | 760 s | 376 |
+| stock NVFP4 tier `a` (12-14, old engine) | 58/68 = 85.3 % | 1081 s | 256 |
+| EXL3-6.08 `q` (12-14) | 61/68 = 89.7 % | — | — |
+
+Per-problem, Swift@max vs the stock tier is 2 discordant each way — a statistical tie — at
+~30 % faster wall-clock. The engine upgrade also lifted Swift itself 54 → 58.
+
+**Decision (user, 2026-12-16): consolidate.** Profiles a–d (the stock-NVFP4 tuning variants)
+now point at the Swift pack; the stock pack (32 GB) was deleted; prod default = `a` (Swift —
+fast/uncensored tier). `q` (EXL3-6.08) remains the switch-to-when-quality-matters seat.
+
+Caveats: single seed on 68 problems (±1 problem = 1.5 pp); the stock-tier baseline is from
+the old engine; 262K context (c/d) with Swift is config-validated but not load-tested.
+
+---
+
+*Report generated 2026-12-14, follow-up section added 2026-12-16. No credentials, keys, or personal paths appear in this document.*
